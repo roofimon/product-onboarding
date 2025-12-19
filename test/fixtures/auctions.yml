@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  product: vintage_watch
+  provider: seller_one
+  start_date: 2025-11-20
+  start_time: 2025-11-20 22:15:03
+  end_date: 2025-11-20
+  end_time: 2025-11-20 22:15:03
+  status: 1
+
+two:
+  product: antique_furniture
+  provider: seller_two
+  start_date: 2025-11-20
+  start_time: 2025-11-20 22:15:03
+  end_date: 2025-11-20
+  end_time: 2025-11-20 22:15:03
+  status: 1
