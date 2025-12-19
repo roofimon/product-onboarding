@@ -10,7 +10,21 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_11_15_080651) do
+ActiveRecord::Schema[8.1].define(version: 2025_11_20_151503) do
+  create_table "auctions", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.date "end_date"
+    t.time "end_time"
+    t.integer "product_id", null: false
+    t.integer "provider_id", null: false
+    t.date "start_date"
+    t.time "start_time"
+    t.integer "status"
+    t.datetime "updated_at", null: false
+    t.index ["product_id"], name: "index_auctions_on_product_id"
+    t.index ["provider_id"], name: "index_auctions_on_provider_id"
+  end
+
   create_table "products", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description", null: false
@@ -35,5 +49,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_11_15_080651) do
     t.index ["status"], name: "index_users_on_status"
   end
 
+  add_foreign_key "auctions", "products"
+  add_foreign_key "auctions", "users", column: "provider_id"
   add_foreign_key "products", "users"
 end
